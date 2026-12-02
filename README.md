@@ -1,5 +1,3 @@
-### PROJECT UNDER CONSTRUCTION ###
-
 # SUDOKU IMAGE SOLVER
 
 A travel project that resulted in a sudoku image solver involving a CNN for digit recognition. The script steps include: find the grid outline in image, warp it to a square, cut out the 81 digit cells, classify each cell with the CNN (0 = blank, 1-9), solve the sudoku and print solution (or optionally draw the solution onto the image).
@@ -22,9 +20,4 @@ A pre-trained CNN has been provided in the _models_ dir. To learn how I trained 
 
 ## Limitations:
 
-Upright grids, CNN has 97% accuracy,
-
-### To do list:
-
-1. Write solve_sudoku_image.py
-2. Finish limitations section in readme
+The grid extraction algorithm assumes upright, straight grids with a clear background and fails otherwise. Furthermore, the 15 cycle CNN has 97% accuracy on the validation set and likely performs worse on real images (remains to be tested with a large enough sample).
