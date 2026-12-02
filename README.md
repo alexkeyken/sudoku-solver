@@ -2,26 +2,23 @@
 
 # SUDOKU IMAGE SOLVER
 
-A travel project that resulted in a sudoku image solver involving a CNN for digit recognition.
+A travel project that resulted in a sudoku image solver involving a CNN for digit recognition. The script steps include: find the grid outline in image, warp it to a square, cut out the 81 digit cells, classify each cell with the CNN (0 = blank, 1-9), solve the sudoku and print solution (or optionally draw the solution onto the image).
 
 ## Usage:
 
-Please ensure the page containing the sudoku grid is straight with a singular grid in upright orientation. Poor image quality will affect digit cropping and therefore digit recognition. To solve, run:
+```
+python solve_sudoku_image.py path/to/sudoku.png
+python solve_sudoku_image.py sudoku.png --output solved.png
+python solve_sudoku_image.py sudoku.png --debug-dir logs # save each step
+```
 
-    ```
-    python solve_sudoku_image.py path/to/sudoku.png
-    python solve_sudoku_image.py sudoku.png --output solved.png
-    python solve_sudoku_image.py sudoku.png --debug-dir logs # save each step
-    ```
+[!CAUTION]
+Please ensure the page containing the sudoku grid is straight with a singular grid in upright orientation. Poor image quality will affect digit cropping and therefore digit recognition.
 
 ## Requirements:
 
 Scripts use `opencv-python`, `numpy` and `torch`.
 A pre-trained CNN has been provided in the _models_ dir. To learn how I trained the CNN and generated the training and validation datasets, see _digit_dataset_generator.ipynb_ and _digit_recognition_CNN.ipynb_.
-
-## Method:
-
-Find the grid outline -> warp it to a square -> cut out the 81 cells -> classify each cell with the CNN (0 = blank, 1-9) -> solve -> print (and optionally draw the solution onto the photo).
 
 ## Limitations:
 

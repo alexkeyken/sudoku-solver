@@ -6,4 +6,4 @@
 datasets/*
 images/*
 models/*
-reports/*
+logs/*
